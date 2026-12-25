@@ -4,6 +4,7 @@
   Serial
 
 boolean isTimerIntervalDone(); // test
+void connectDhcp();
 int makeGetRequestToHagelschutzAPI();
 void printResponseToConsole(int response);
 void handleLEDsAccordingToTheResponse(int response);
@@ -82,15 +83,16 @@ char server[] = URL_BASE_HAGELSCHUTZ_API;
 /*Timer start*/
 // Generally, you should use "unsigned long" for variables that hold time
 // The value will quickly become too large for an int to store
-unsigned long previousMillis = 120000; // will store when the last interavl was in milliseconds
+unsigned long previousMillis = 0; // will store when the last interval was in milliseconds
 unsigned long lastPullUpBlindsEvent = 0;
+bool hasPolled = false;
 
 // constants won't change:
 const long interval = 120000; // interval in milliseconds // 120000 = 2 Minuten
 /*Timer end*/
 
 #include <SPI.h>
-#include <Ethernet2.h>
+#include <Ethernet.h>
 // ArduinoJson - arduinojson.org
 // Copyright Benoit Blanchon 2014-2018
 // MIT License
@@ -100,8 +102,9 @@ const long interval = 120000; // interval in milliseconds // 120000 = 2 Minuten
 // Newer Ethernet shields have a MAC address printed on a sticker on the shield
 byte mac[] = {0x38, 0xAC, 0xA8, 0x15, 0xF8, 0x6C};
 
-// Set the static IP address to use if the DHCP fails to assign
-IPAddress ip(192, 168, 1, 177);
+bool usingDhcp = false;
+unsigned long lastDhcpAttempt = 0;
+const unsigned long dhcpRetryInterval = 60000;
 
 // Initialize the Ethernet client library
 // with the IP address and port of the server
@@ -132,19 +135,32 @@ void setup()
   pinMode(realyPullBlindsUpPin, OUTPUT);
   digitalWrite(realyPullBlindsUpPin, LOW);
   // Initialize Ethernet library
-  if (Ethernet.begin(mac) == 0)
-  {
-    Serial.println("Failed to configure Ethernet using DHCP");
-    // try to congifure using IP address instead of DHCP:
-    Ethernet.begin(mac, ip);
-  }
+  Ethernet.init(10); // Match the Ethernet2 default chip-select pin.
+  connectDhcp();
   delay(1000);
-  Serial.println(("Connecting to local network..."));
 }
 
 void loop()
 {
-  if (isTimerIntervalDone())
+  handleBlinds();
+
+  if (!usingDhcp && digitalRead(realyPullBlindsUpPin) == LOW &&
+      millis() - lastDhcpAttempt >= dhcpRetryInterval)
+  {
+    connectDhcp();
+  }
+
+  if (usingDhcp && digitalRead(realyPullBlindsUpPin) == LOW)
+  {
+    int result = Ethernet.maintain();
+    if (result != 0)
+    {
+      Serial.print("DHCP maintenance result: ");
+      Serial.println(result); // 1/3: failed; 2/4: succeeded
+    }
+  }
+
+  if (usingDhcp && digitalRead(realyPullBlindsUpPin) == LOW && isTimerIntervalDone())
   {
     Serial.println("");
     Serial.println("******************************************************");
@@ -163,14 +179,31 @@ void loop()
 
 boolean isTimerIntervalDone()
 {
-  if (millis() - previousMillis > interval)
+  if (!hasPolled || millis() - previousMillis > interval)
   {
     previousMillis = millis();
+    hasPolled = true;
     return true;
   }
   else
   {
     return false;
+  }
+}
+
+void connectDhcp()
+{
+  Serial.println("Connecting to local network using DHCP...");
+  usingDhcp = Ethernet.begin(mac) != 0;
+  lastDhcpAttempt = millis();
+  if (!usingDhcp)
+  {
+    Serial.println("DHCP failed; retrying in 60 seconds");
+    handleLEDsAccordingToTheResponse(ErrorHailAPI);
+  }
+  else
+  {
+    Serial.println("DHCP configured");
   }
 }
 
@@ -182,6 +215,7 @@ int makeGetRequestToHagelschutzAPI()
   if (!client.connect(server, 80))
   {
     Serial.println(("Connection failed"));
+    client.stop();
     return ErrorHailAPI;
   }
 
@@ -196,6 +230,7 @@ int makeGetRequestToHagelschutzAPI()
   if (client.println() == 0)
   {
     Serial.println(F("Failed to send request"));
+    client.stop();
     return ErrorHailAPI;
   }
 
@@ -206,6 +241,7 @@ int makeGetRequestToHagelschutzAPI()
   {
     Serial.println(F("Unexpected response: "));
     Serial.println(status);
+    client.stop();
     return ErrorHailAPI;
   }
 
@@ -214,6 +250,7 @@ int makeGetRequestToHagelschutzAPI()
   if (!client.find(endOfHeaders))
   {
     Serial.println(F("Invalid response"));
+    client.stop();
     return ErrorHailAPI;
   }
 
