@@ -12,6 +12,7 @@ wird nach 60 Sekunden wiederholt. Bis eine Verbindung besteht, werden keine
 API-Anfragen gesendet.
 
 Hardware und Pinbelegung: [HARDWARE.md](HARDWARE.md).
+Projektstatus und geplante Hardwareumstellung: [STATUS.md](STATUS.md).
 
 ### Hagelschutz
 

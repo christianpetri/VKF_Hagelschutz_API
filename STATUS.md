@@ -1,0 +1,17 @@
+# Projektstatus
+
+Der bestehende VKF-Client auf einem Adafruit Feather 32u4 mit Ethernet
+FeatherWing (W5500) verwendet derzeit HTTP auf Port 80. Die API unter
+`meteo.netitservices.com` antwortet mit `301 Moved Permanently` und verlangt
+eine Weiterleitung zur HTTPS-Adresse. Die bestehende Firmware kann diesen
+Wechsel nicht verarbeiten.
+
+Das ATmega32u4 ist aufgrund seines begrenzten SRAM nicht für eine zuverlässige
+TLS-Verbindung geeignet. Deshalb wird Port 80 nicht weiter genutzt.
+
+Als Nachfolger wird ein Adafruit ESP32 Feather V2 mit 8 MB Flash und 2 MB PSRAM
+eingesetzt. Ethernet FeatherWing und Relaislogik auf Pin D6 bleiben erhalten;
+weiterhin gilt ein Abfrageintervall von mindestens 120 Sekunden. Für die
+HTTPS-Verbindung ist der unsichere TLS-Modus `setInsecure` geplant, damit
+Zertifikatserneuerungen den Betrieb nicht unterbrechen. Diese Einstellung
+verzichtet auf die TLS-Zertifikatsprüfung.

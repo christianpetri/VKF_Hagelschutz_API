@@ -27,3 +27,15 @@ non-integer, or out-of-range `currentState` instead of treating it as no alarm.
 HTTP connectivity to the API and relay operation still need to be tested on
 the installed hardware before relying on the system unattended. Test with the
 relay load disconnected first.
+
+## Geplante Nachfolgehardware
+
+- Adafruit ESP32 Feather V2
+- 8 MB Flash und 2 MB PSRAM
+- Beibehaltung des Ethernet FeatherWing (W5500) und der Relaislogik auf D6
+- HTTPS-Abfrage mit mindestens 120 Sekunden Polling-Intervall
+- Geplanter TLS-Modus: `setInsecure`, da Zertifikatserneuerungen den Betrieb nicht
+  unterbrechen sollen
+
+Die ESP32-Umstellung steht aus. Die Verwendung von `setInsecure` verzichtet auf
+die TLS-Zertifikatsprüfung.
