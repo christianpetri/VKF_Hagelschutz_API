@@ -13,6 +13,7 @@ API-Anfragen gesendet.
 
 Hardware und Pinbelegung: [HARDWARE.md](HARDWARE.md).
 Projektstatus und geplante Hardwareumstellung: [STATUS.md](STATUS.md).
+Vorbereitete ESP32-v2-Firmware: [FeatherWebserverClient_v2](FeatherWebserverClient_v2).
 
 ### Hagelschutz
 

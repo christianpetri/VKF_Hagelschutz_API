@@ -34,6 +34,7 @@ first.
 - Adafruit ESP32 Feather V2
 - 8 MB Flash und 2 MB PSRAM
 - Beibehaltung des Ethernet FeatherWing (W5500) und der Relaislogik auf D6
+- ESP32 Feather V2: Ethernet-CS GPIO33; Relais D6 GPIO14
 - HTTPS-Abfrage mit mindestens 120 Sekunden Polling-Intervall
 - Geplanter TLS-Modus: `setInsecure`, da Zertifikatserneuerungen den Betrieb nicht
   unterbrechen sollen

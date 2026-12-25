@@ -20,3 +20,9 @@ Die lokale API-Schnittstellendokumentation befindet sich unter
 [docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf](docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf).
 Sie bestätigt die HTTPS-Polling-Adresse, das Mindestintervall von 120 Sekunden
 und die Zustände `0`, `1` und `2` für `currentState`.
+
+Die ESP32-V2-Firmware ist in
+[FeatherWebserverClient_v2](FeatherWebserverClient_v2) vorbereitet. Sie enthält
+das HTTPS- und DHCP-Gerüst, die HTTPS-Verbindung mit `setInsecure`, die
+JSON-Auswertung sowie die Relais- und LED-Ansteuerung. Die Hardwarefunktion
+steht vor der ESP32-Installation noch aus.
