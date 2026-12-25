@@ -26,7 +26,7 @@
 | Power LED | A4 / GPIO22 | GPIO13 / D13 |
 | Connection LED | A3 / GPIO21 | GPIO27 / D27 |
 | Error LED | A2 / GPIO20 | GPIO12 / D12 |
-| Alarm LED | A1 / GPIO19 | GPIO25 / A1 |
+| Alarm LED | A1 / GPIO19 | GPIO32 / A7 |
 
 The relay uses the same logical Feather header name D6. The Ethernet
 chip-select pin changes from D10 to D33. The LED wiring must be checked:
@@ -51,7 +51,7 @@ new installations.
 - Beibehaltung des Ethernet FeatherWing (W5500) und der Relaislogik auf D6
 - ESP32 Feather V2: Ethernet-CS GPIO33; Relais D6 GPIO14
 - ESP32 status LEDs: GPIO13/D13 power, GPIO27/D27 connection, GPIO12/D12 error,
-  GPIO25/A1 alarm
+  GPIO32/A7 alarm
 - HTTPS-Abfrage mit mindestens 120 Sekunden Polling-Intervall
 - Geplanter TLS-Modus: `setInsecure`, da Zertifikatserneuerungen den Betrieb nicht
   unterbrechen sollen

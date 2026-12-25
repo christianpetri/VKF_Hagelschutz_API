@@ -18,7 +18,7 @@ Do not use v0 or v1 for new installations.
 - W5500 CS: GPIO33
 - Relay D6: GPIO14
 - Initial status LEDs: power GPIO13, connection GPIO27, error GPIO12,
-  alarm GPIO25
+  alarm GPIO32
 
 Confirm the ESP32 Feather V2 and FeatherWing pin wiring before operation.
 
