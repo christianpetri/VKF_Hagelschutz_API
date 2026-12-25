@@ -1,3 +1,10 @@
+/*
+  ARCHIVE NOTICE: Legacy HTTP implementation.
+  This sketch is retained for reference only. It uses the old /devservice/poll
+  endpoint over HTTP port 80 and must not be used for new installations.
+  The API moved to HTTPS; see v2 and docs/pdf/ for the current API information.
+*/
+
 #define DEBUG true  //set to true for debug output, false for no debug ouput
 #define Serial \
   if (DEBUG) Serial

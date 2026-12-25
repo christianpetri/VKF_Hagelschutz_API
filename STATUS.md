@@ -26,3 +26,7 @@ Die ESP32-V2-Firmware ist in
 das HTTPS- und DHCP-Gerüst, die HTTPS-Verbindung mit `setInsecure`, die
 JSON-Auswertung sowie die Relais- und LED-Ansteuerung. Die Hardwarefunktion
 steht vor der ESP32-Installation noch aus.
+
+Die bisherigen Ordner `FeatherWebserverClient_v0` und
+`FeatherWebserverClient_v1` sind als archivierte HTTP-Versionen gekennzeichnet
+und werden nicht weiter eingesetzt.

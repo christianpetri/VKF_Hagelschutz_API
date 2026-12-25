@@ -4,6 +4,15 @@
 
 Das Projekt nutzt die Schweizer Vereinigung Kantonaler Gebäudeversicherungen (VKG) API
 
+### Archivstatus
+
+Die Ordner `FeatherWebserverClient_v0` und `FeatherWebserverClient_v1` sind
+archivierte HTTP-Implementierungen. Sie verwenden Port 80 und werden nicht mehr
+für neue Installationen verwendet. v0 nutzt die alte `/devservice/poll`-Schnittstelle;
+v1 nutzt `/api/v1/devices/.../poll`, erhält aber von der API eine Weiterleitung auf HTTPS.
+Die vorbereitete Nachfolgeimplementierung befindet sich in
+`FeatherWebserverClient_v2`.
+
 Die Version v1 benötigt die Arduino-Bibliothek **Ethernet** (Version 2.0.2,
 über den Bibliotheksverwalter installierbar) und ArduinoJson Version 6.
 Sie verwendet ausschliesslich DHCP und erneuert DHCP-Leases automatisch. Falls

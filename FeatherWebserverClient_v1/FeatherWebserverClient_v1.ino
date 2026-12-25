@@ -1,3 +1,10 @@
+/*
+  ARCHIVE NOTICE: Legacy HTTP implementation.
+  This sketch is retained for reference only. It uses HTTP port 80 and receives
+  a 301 redirect to HTTPS. Do not use it for new installations.
+  See FeatherWebserverClient_v2 and docs/pdf/ for the current API information.
+*/
+
 #define DEBUG true // Enables extra response logging.
 
 boolean isTimerIntervalDone(); // test
