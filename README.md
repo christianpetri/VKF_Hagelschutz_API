@@ -19,6 +19,16 @@ Projektstatus und geplante Hardwareumstellung: [STATUS.md](STATUS.md).
 Vorbereitete ESP32-v2-Firmware: [FeatherWebserverClient_v2](FeatherWebserverClient_v2).
 Netzwerkdiagnose für die bisherige Hardware: [debug](debug/README.md).
 
+### Lizenz
+
+Der eigene Projektcode steht unter der [Unlicense](LICENSE). Eingebundener
+Drittcode behält seine eigenen Lizenzbedingungen und Copyright-Hinweise;
+dies gilt insbesondere für die instrumentierte Ethernet-Bibliothek unter
+`debug/EthernetDiagnostics/src/Ethernet`. Siehe deren
+[Lizenzhinweise](debug/EthernetDiagnostics/LICENSES/README.md).
+Die Unlicense räumt keine Rechte an den eingebundenen API-Dokumenten und
+Bildern Dritter ein; deren Nutzungsrechte sind gesondert zu prüfen.
+
 ### Hagelschutz
 
 - [Aktuelle Naturgefahren-Seite](https://www.vkg.ch/de/praevention/naturgefahren) (geprüft 25.12.2026)
