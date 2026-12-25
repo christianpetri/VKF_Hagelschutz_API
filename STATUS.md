@@ -19,7 +19,7 @@ verzichtet auf die TLS-Zertifikatsprüfung.
 Die lokale API-Schnittstellendokumentation befindet sich unter
 [docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf](docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf).
 Sie bestätigt die HTTPS-Polling-Adresse, das Mindestintervall von 120 Sekunden
-und die Zustände `0`, `1` und `2` für `currentState`.
+und die Zustände `0`, `1` und `2` für `currentState` (lokale PDF geprüft 25.12.2026).
 
 Die ESP32-V2-Firmware ist in
 [FeatherWebserverClient_v2](FeatherWebserverClient_v2) vorbereitet. Sie enthält

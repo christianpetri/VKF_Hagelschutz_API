@@ -26,11 +26,11 @@ Vorbereitete ESP32-v2-Firmware: [FeatherWebserverClient_v2](FeatherWebserverClie
 
 ### Hagelschutz
 
-- [Aktuelle Naturgefahren-Seite](https://www.vkg.ch/de/praevention/naturgefahren)
-- [Hagelschutz-Präventionsangebote](https://www.vkg.ch/de/praevention/naturgefahren/praeventionsangebote)
-- [Hagelschutz einfach automatisch - Eigentümerinformation (PDF)](https://cms.vkg.ch/media/bpxmprji/hagelschutz-eigentuemer.pdf)
+- [Aktuelle Naturgefahren-Seite](https://www.vkg.ch/de/praevention/naturgefahren) (geprüft 25.12.2026)
+- [Hagelschutz-Präventionsangebote](https://www.vkg.ch/de/praevention/naturgefahren/praeventionsangebote) (geprüft 25.12.2026)
+- [Hagelschutz einfach automatisch - Eigentümerinformation (PDF)](https://cms.vkg.ch/media/bpxmprji/hagelschutz-eigentuemer.pdf) (geprüft 25.12.2026)
 - [REST-API-Schnittstelle / Anleitung (lokale PDF)](docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf)
-- [REST-API-Schnittstelle / Anleitung (Originalquelle)](https://www.dev.hagelschutz-einfach-automatisch.ch/files/media/hagelschutz-einfach-automatisch/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf)
+- [REST-API-Schnittstelle / Anleitung (Originalquelle)](https://www.dev.hagelschutz-einfach-automatisch.ch/files/media/hagelschutz-einfach-automatisch/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf) (geprüft 25.12.2026)
 
 Die bisherige Dokumentations-URL
 `https://www.vkg.ch/de/naturgefahren/praevention/dokumente-hagelschutz/`
