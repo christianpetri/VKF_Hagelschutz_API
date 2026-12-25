@@ -4,8 +4,8 @@
   Hardware:
   - ESP32 Arduino core 3.x
   - Adafruit Ethernet FeatherWing with W5500
-  - Ethernet CS: GPIO33
-  - Relay D6: GPIO14
+  - Ethernet CS: GPIO33 (ESP32 Feather D33 header / Ethernet FeatherWing CS)
+  - Relay D6: GPIO14 (ESP32 Feather A6/D14 position)
 
   Required libraries:
   - Built-in ESP32 Ethernet library
@@ -36,11 +36,11 @@
 #define W5500_IRQ -1
 #define W5500_RST -1
 
-#define relayPin 14
-#define ledPowerPin 13
-#define ledConnectionPin 27
-#define ledErrorPin 12
-#define ledAlarmPin 32
+#define relayPin A6
+#define ledPowerPin LED_BUILTIN
+#define ledConnectionPin A10
+#define ledErrorPin A11
+#define ledAlarmPin A1
 
 static const uint32_t pollIntervalMs = 120000UL;
 static const uint32_t relayIntervalMs = 30000UL;

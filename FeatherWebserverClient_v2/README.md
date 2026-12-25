@@ -6,9 +6,14 @@ Prepared HTTPS client for the Adafruit ESP32 Feather V2:
 - 8 MB Flash and 2 MB PSRAM
 - Adafruit Ethernet FeatherWing with W5500
 - W5500 CS: GPIO33
-- Relay D6: GPIO14
-- Initial LED defaults: power GPIO13, connection GPIO27, error GPIO12,
-  alarm GPIO32
+- Relay D6: GPIO14 / A6
+- Initial LED defaults: power GPIO13 / D13, connection GPIO27 / D27,
+  error GPIO12 / D12, alarm GPIO25 / A1
+
+These are not the 32u4 header GPIO numbers used by v0/v1. The ESP32 Feather
+V2 maps A1 to GPIO25, A2 to GPIO34, A3 to GPIO39 and A4 to GPIO36. A2, A3
+and A4 are input-only on this board, so they cannot replace the existing
+output LEDs. Rewire the LEDs using the output-capable GPIOs listed above.
 
 Required Arduino libraries and configuration:
 
