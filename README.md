@@ -16,10 +16,14 @@ Projektstatus und geplante Hardwareumstellung: [STATUS.md](STATUS.md).
 
 ### Hagelschutz
 
-<https://www.vkg.ch/de/naturgefahren/>
+- [Aktuelle Naturgefahren-Seite](https://www.vkg.ch/de/praevention/naturgefahren)
+- [Hagelschutz-Präventionsangebote](https://www.vkg.ch/de/praevention/naturgefahren/praeventionsangebote)
+- [Hagelschutz einfach automatisch - Eigentümerinformation (PDF)](https://cms.vkg.ch/media/bpxmprji/hagelschutz-eigentuemer.pdf)
+- [REST-API-Schnittstelle / Anleitung (lokale PDF)](docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf)
+- [REST-API-Schnittstelle / Anleitung (Originalquelle)](https://www.dev.hagelschutz-einfach-automatisch.ch/files/media/hagelschutz-einfach-automatisch/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf)
 
-## Hagelschutz Dokumentation
+Die bisherige Dokumentations-URL
+`https://www.vkg.ch/de/naturgefahren/praevention/dokumente-hagelschutz/`
+ist nicht mehr unter ihrem bisherigen Pfad erreichbar.
 
-<https://www.vkg.ch/de/naturgefahren/praevention/dokumente-hagelschutz/>
-
-![Screen Capture of the API documentation](API_v0.PNG)
+![Screen Capture der API-Dokumentation](docs/assets/API_v0.PNG)

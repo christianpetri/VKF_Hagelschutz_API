@@ -22,11 +22,12 @@ The v1 sketch targets:
 Install the Adafruit AVR board package, Arduino Ethernet 2.0.2 and ArduinoJson 6.
 Select **Adafruit Feather 32u4** in the Arduino IDE.
 
-The sketch uses DHCP and sends HTTP requests on port 80. It rejects a missing,
-non-integer, or out-of-range `currentState` instead of treating it as no alarm.
-HTTP connectivity to the API and relay operation still need to be tested on
-the installed hardware before relying on the system unattended. Test with the
-relay load disconnected first.
+The existing v1 sketch uses DHCP and plain HTTP on port 80, but the API currently
+redirects this request to HTTPS with `301 Moved Permanently`. Port 80 is therefore
+not usable for normal operation. It rejects a missing, non-integer, or out-of-range
+`currentState` instead of treating it as no alarm. The relay and new HTTPS path still
+need hardware testing before unattended use. Test with the relay load disconnected
+first.
 
 ## Geplante Nachfolgehardware
 

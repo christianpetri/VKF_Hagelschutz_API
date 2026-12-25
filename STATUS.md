@@ -15,3 +15,8 @@ weiterhin gilt ein Abfrageintervall von mindestens 120 Sekunden. Für die
 HTTPS-Verbindung ist der unsichere TLS-Modus `setInsecure` geplant, damit
 Zertifikatserneuerungen den Betrieb nicht unterbrechen. Diese Einstellung
 verzichtet auf die TLS-Zertifikatsprüfung.
+
+Die lokale API-Schnittstellendokumentation befindet sich unter
+[docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf](docs/pdf/hagelschutz-einfach-automatisch-anleitung-schnittstelle-api.pdf).
+Sie bestätigt die HTTPS-Polling-Adresse, das Mindestintervall von 120 Sekunden
+und die Zustände `0`, `1` und `2` für `currentState`.
