@@ -1,7 +1,4 @@
-#define DEBUG true // set to true for debug output, false for no debug ouput
-#define Serial \
-  if (DEBUG)   \
-  Serial
+#define DEBUG true // Enables extra response logging.
 
 boolean isTimerIntervalDone(); // test
 void connectDhcp();
@@ -271,7 +268,17 @@ int makeGetRequestToHagelschutzAPI()
     return ErrorHailAPI;
   }
 
-  int currentState = doc["currentState"]; // 0
+  if (!doc["currentState"].is<int>())
+  {
+    Serial.println(F("Missing or invalid currentState"));
+    return ErrorHailAPI;
+  }
+  int currentState = doc["currentState"].as<int>();
+  if (currentState < NoHailAlarm || currentState > HailAlarmTest)
+  {
+    Serial.println(F("Unexpected currentState value"));
+    return ErrorHailAPI;
+  }
   // int newProgVer = doc["newProgVer"];    // 0
   // int hailState = doc["hailState"];      // 0
 

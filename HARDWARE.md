@@ -22,8 +22,8 @@ The v1 sketch targets:
 Install the Adafruit AVR board package, Arduino Ethernet 2.0.2 and ArduinoJson 6.
 Select **Adafruit Feather 32u4** in the Arduino IDE.
 
-The sketch uses DHCP and sends HTTP requests on port 80. HTTP connectivity to
-the API has not been verified. A missing `currentState` can currently be
-interpreted as no alarm; do not rely on the system unattended until this is
-fixed and the API and relay have been tested. Test with the relay load
-disconnected first.
+The sketch uses DHCP and sends HTTP requests on port 80. It rejects a missing,
+non-integer, or out-of-range `currentState` instead of treating it as no alarm.
+HTTP connectivity to the API and relay operation still need to be tested on
+the installed hardware before relying on the system unattended. Test with the
+relay load disconnected first.
