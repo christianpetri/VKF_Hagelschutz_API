@@ -1,5 +1,7 @@
 # FeatherWebserverClient_v2
 
+Status: vorbereitet, nicht auf der Zielhardware getestet. Stand: 25.12.2026.
+
 Prepared HTTPS client for the Adafruit ESP32 Feather V2:
 
 - ESP32 Arduino core 3.x
@@ -15,7 +17,7 @@ V2 maps A1 to GPIO25, A2 to GPIO34, A3 to GPIO39 and A4 to GPIO36. A2, A3
 and A4 are input-only on this board, so they cannot replace the existing
 output LEDs. Rewire the LEDs using the output-capable GPIOs listed above.
 
-Required Arduino libraries and configuration:
+Erforderliche Arduino-Bibliotheken und Konfiguration:
 
 - ESP32 Arduino core 3.x
 - ArduinoJson 7.x

@@ -2,7 +2,8 @@
 
 ## Arduino Projekt
 
-Das Projekt nutzt die Schweizer Vereinigung Kantonaler Gebäudeversicherungen (VKG) API
+Das Projekt nutzt die REST-API der Schweizer Vereinigung Kantonaler
+Gebäudeversicherungen (VKG) zur Abfrage der Hagelwarnung.
 
 ### Archivstatus
 
@@ -12,13 +13,6 @@ für neue Installationen verwendet. v0 nutzt die alte `/devservice/poll`-Schnitt
 v1 nutzt `/api/v1/devices/.../poll`, erhält aber von der API eine Weiterleitung auf HTTPS.
 Die vorbereitete Nachfolgeimplementierung befindet sich in
 `FeatherWebserverClient_v2`.
-
-Die Version v1 benötigt die Arduino-Bibliothek **Ethernet** (Version 2.0.2,
-über den Bibliotheksverwalter installierbar) und ArduinoJson Version 6.
-Sie verwendet ausschliesslich DHCP und erneuert DHCP-Leases automatisch. Falls
-DHCP beim Start fehlschlägt, leuchtet die Fehler-LED und der Verbindungsversuch
-wird nach 60 Sekunden wiederholt. Bis eine Verbindung besteht, werden keine
-API-Anfragen gesendet.
 
 Hardware und Pinbelegung: [HARDWARE.md](HARDWARE.md).
 Projektstatus und geplante Hardwareumstellung: [STATUS.md](STATUS.md).

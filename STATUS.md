@@ -1,7 +1,9 @@
 # Projektstatus
 
-Der bestehende VKF-Client auf einem Adafruit Feather 32u4 mit Ethernet
-FeatherWing (W5500) verwendet derzeit HTTP auf Port 80. Die API unter
+Stand: 25.12.2026
+
+Der bisherige VKF-Client auf einem Adafruit Feather 32u4 mit Ethernet
+FeatherWing (W5500) verwendete HTTP auf Port 80. Die API unter
 `meteo.netitservices.com` antwortet mit `301 Moved Permanently` und verlangt
 eine Weiterleitung zur HTTPS-Adresse. Die bestehende Firmware kann diesen
 Wechsel nicht verarbeiten.

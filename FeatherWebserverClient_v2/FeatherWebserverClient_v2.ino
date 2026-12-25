@@ -55,7 +55,6 @@ enum ApiState : int
   ErrorHailAPI = 3
 };
 
-SPIClass ethernetSPI(VSPI);
 unsigned long previousPollMs = 0;
 unsigned long relayStartMs = 0;
 unsigned long lastDhcpRetryMs = 0;
@@ -66,7 +65,7 @@ bool ethernetStarted = false;
 bool startEthernet()
 {
   ethernetStarted = ETH.begin(ETH_PHY_W5500, 1, W5500_CS,
-                              W5500_IRQ, W5500_RST, ethernetSPI);
+                              W5500_IRQ, W5500_RST, SPI);
   if (!ethernetStarted)
   {
     Serial.println(F("W5500 initialization failed"));
@@ -168,8 +167,8 @@ int makeRequest()
 
   String statusLine = client.readStringUntil('\n');
   statusLine.trim();
-  if (!statusLine.endsWith(F(" 200 OK")) &&
-      !statusLine.equals(F("HTTP/1.1 200 OK")))
+  if (!statusLine.startsWith("HTTP/") ||
+      !statusLine.endsWith(" 200 OK"))
   {
     Serial.print(F("Unexpected HTTP status: "));
     Serial.println(statusLine);
@@ -229,7 +228,7 @@ void setup()
   digitalWrite(ledErrorPin, LOW);
   digitalWrite(ledAlarmPin, LOW);
 
-  ethernetSPI.begin(W5500_SCK, W5500_MISO, W5500_MOSI, W5500_CS);
+  SPI.begin(W5500_SCK, W5500_MISO, W5500_MOSI, W5500_CS);
   startEthernet();
 
   Serial.println(F("V2 HTTPS client ready"));
